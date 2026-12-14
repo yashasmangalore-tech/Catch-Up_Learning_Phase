@@ -41,10 +41,9 @@ fun RadarView(
         val radius = size.minDimension / 2f * 0.95f
         val green = Color(0xFF2ECC71)
 
-        // Everything inside this block rotates with the phone's compass (BONUS).
+        // Everything inside this block rotates with the phone's compass
         // Rotating by -heading makes "up" on the screen = the direction you are facing.
         rotate(degrees = -headingDeg, pivot = center) {
-            // background disc
             drawCircle(color = Color(0xFF0B1F14), radius = radius, center = center)
 
             // 3 rings: 200 m, 400 m, 600 m
