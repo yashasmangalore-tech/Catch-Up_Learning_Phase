@@ -31,7 +31,9 @@ real distance and direction.
 | `GeoUtils.kt` | Haversine, bearing, compass directions, zones, prey location |
 
 ## Screenshots
-_Add screenshots here._
+[Screenshot 1](screenshots/CR_1.png)
+
+[Screenshot 2](screenshots/CR_2.png)
 
 ## Known limitations
 - The prey location is hardcoded (`PreyConfig` in `GeoUtils.kt`), so the app must be rebuilt to change it.
