@@ -5,14 +5,9 @@ import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-/**
- * The hardcoded "prey" location.
- * TODO: replace with a real campus coordinate.
- * Tip: in Google Maps, long-press a spot and tap the coordinates at the top to copy them.
- */
 object PreyConfig {
-    const val LAT = 12.9716
-    const val LON = 77.5946
+    const val LAT = 12.912369
+    const val LON = 74.835136
 }
 
 /** Cold (>500 m), Warm (100-500 m), Hot (<100 m) */
