@@ -27,10 +27,6 @@ import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import kotlin.math.roundToInt
 
-/**
- * Foreground service: keeps GPS tracking alive when the app is minimised,
- * and shows a persistent notification with a Stop button.
- */
 class LocationTrackingService : Service(), SensorEventListener {
 
     private lateinit var fusedClient: FusedLocationProviderClient
@@ -38,10 +34,8 @@ class LocationTrackingService : Service(), SensorEventListener {
 
     private var running = false
 
-    // BONUS 1: moving average over the last few GPS fixes to reduce jitter
     private val recentLocations = ArrayDeque<Location>()
 
-    // BONUS 2: compass heading (smoothed)
     private var smoothedHeading = 0f
     private var hasHeading = false
 
@@ -69,12 +63,12 @@ class LocationTrackingService : Service(), SensorEventListener {
 
     private fun startTracking() {
         // Must be called quickly after startForegroundService()
-        ServiceCompat.startForeground(
-            this,
-            NOTIFICATION_ID,
-            buildNotification("Hunting active – searching for GPS…"),
-            ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
-        )
+        val notification = buildNotification("Hunting active – searching for GPS…")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
 
         if (running) return
         running = true
