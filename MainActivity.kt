@@ -43,13 +43,11 @@ import kotlin.math.roundToInt
 
 class MainActivity : ComponentActivity() {
 
-    // Compose watches this; when it changes the screen updates automatically
     private var hasPermission by mutableStateOf(false)
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) {
-        // Whatever the user chose, re-check what we actually have now
         hasPermission = isLocationGranted(this)
     }
 
@@ -78,7 +76,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // The user may have changed the permission in Settings and come back
+        // In case the user changed perms
         hasPermission = isLocationGranted(this)
     }
 
@@ -87,7 +85,7 @@ class MainActivity : ComponentActivity() {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         )
-        // Needed on Android 13+ so the "Hunting active" notification is visible
+        // Android 13+ specific requirement
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             permissions.add(Manifest.permission.POST_NOTIFICATIONS)
         }
